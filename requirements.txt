@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+langchain
+langchain-openai
+pinecone-client
+langchain-pinecone
+langchain-experimental
+sqlalchemy
+pydantic
+python-multipart
+pyjwt
+python-dotenv
+pypdf

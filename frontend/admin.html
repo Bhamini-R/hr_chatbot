@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Chatbot - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="login-overlay" class="overlay">
+        <div class="modal">
+            <h2>Admin Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button class="btn-primary" type="submit">Login</button>
+                <div id="login-error" class="error-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="dashboard-container" style="display:none;" id="dashboard">
+        <aside class="sidebar admin-sidebar">
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 2rem;">Administration</h2>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="upload-section">Upload Document</button>
+                <button class="nav-btn" data-target="faq-section">Manage FAQs</button>
+                <button class="nav-btn" data-target="queries-section">Query Logs</button>
+                <button class="nav-btn" id="logout-btn">Logout</button>
+                <a href="/" class="nav-btn nav-link" style="margin-top: 2rem; display:block; color:inherit;">← Back to Chat</a>
+            </nav>
+        </aside>
+
+        <main class="dashboard-content">
+            <section id="upload-section" class="panel active">
+                <div class="panel-header">
+                    <h2>Upload HR Policy Document</h2>
+                    <p>Supported format: PDF. Content will be chunked and stored in Pinecone VectorDB.</p>
+                </div>
+                <div class="upload-area">
+                    <form id="upload-form">
+                        <input type="file" id="document-upload" accept=".pdf" required>
+                        <br>
+                        <button class="btn-primary" style="max-width: 250px; margin: 0 auto;" type="submit" id="upload-btn">Process & Upload</button>
+                    </form>
+                    <div id="upload-status"></div>
+                </div>
+            </section>
+
+            <section id="faq-section" class="panel" style="display:none;">
+                <div class="panel-header">
+                    <h2>Manage FAQs</h2>
+                    <p>Manually insert and filter FAQs for the users.</p>
+                </div>
+                <div class="filter-area">
+                     <input type="text" id="faq-filter" class="search-box" placeholder="Filter FAQs...">
+                </div>
+                <div class="table-container" style="max-height: 300px; overflow-y: auto;">
+                    <table class="data-table">
+                        <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+                        <tbody id="faq-admin-list"></tbody>
+                    </table>
+                </div>
+                <!-- Add FAQ Form -->
+                <div class="card add-faq-card">
+                    <h3>Add New FAQ</h3>
+                    <form id="add-faq-form">
+                        <div class="form-group">
+                            <label>Question</label>
+                            <input type="text" id="new-req-q" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Answer</label>
+                            <textarea id="new-req-a" rows="3" required></textarea>
+                        </div>
+                        <button class="btn-primary" type="submit">Insert FAQ</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="queries-section" class="panel" style="display:none;">
+                 <div class="panel-header">
+                    <h2>Recent User Queries</h2>
+                    <p>Monitor questions asked and AI responses.</p>
+                </div>
+                <div class="table-container" style="max-height: 600px; overflow-y: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%">Timestamp</th>
+                                <th style="width: 30%">Query</th>
+                                <th>AI Response</th>
+                            </tr>
+                        </thead>
+                        <tbody id="queries-list"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
